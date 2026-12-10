@@ -87,3 +87,9 @@ La page `/api/doc` et le fichier `/api/doc.json` reflètent ces attributs automa
 - `build` : installe le code et préchauffe le cache Symfony.
 - `prod` : image légère d'exécution, sans dépendances de développement.
 
+
+## Publier la page Diabest sur GitHub Pages
+
+La page statique Diabest se trouve à la racine du dépôt et ne nécessite aucune compilation. Dans les paramètres GitHub du dépôt, ouvrez **Pages**, choisissez **Deploy from a branch**, puis sélectionnez la branche à publier et le dossier **/(root)**. Enregistrez pour lancer la publication.
+
+Le formulaire est une démonstration côté navigateur : il ne collecte ni n'envoie les adresses e-mail. Un fournisseur de formulaire ou de liste de diffusion doit être connecté pour recevoir des inscriptions.
