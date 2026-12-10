@@ -1,0 +1,14 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Mobile API
+            description: API backend for the mobile application.
+            version: 1.0.0
+        servers:
+            - url: / 
+              description: Current environment
+    areas:
+        default:
+            path_patterns:
+                - ^/api(?!/doc(?:\.json)?$)
+

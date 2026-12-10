@@ -1,0 +1,36 @@
+services:
+  app:
+    image: mobile-api-starter-app:prod
+    build:
+      context: .
+      target: prod
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in the environment}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the environment}
+    volumes: !reset []
+    depends_on:
+      database:
+        condition: service_healthy
+
+  web:
+    image: mobile-api-starter-web:prod
+    build:
+      context: .
+      target: nginx-prod
+    ports: !override
+      - "${HTTP_PORT:-8080}:80"
+    volumes: !reset []
+
+  database:
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-app}
+      MYSQL_USER: ${MYSQL_USER:-app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in the environment}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in the environment}
+    ports: !reset []
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p\"$$MYSQL_ROOT_PASSWORD\" || exit 1"]
+
