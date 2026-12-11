@@ -201,8 +201,19 @@ nav a:hover {
 .hero-art {
   position: relative;
   min-height: 500px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.hero-image {
+  display: block;
+  width: min(721px, 58vw);
+  height: auto;
+  max-width: none;
+  transform: translate(-4%, 5%);
+  transform-origin: center;
 }
 
 .orbit {
@@ -707,6 +718,14 @@ input {
   overflow: hidden;
 }
 
+.signup-image {
+  display: block;
+  width: min(100%, 650px);
+  max-height: 590px;
+  height: auto;
+  object-fit: contain;
+}
+
 .sun {
   position: absolute;
   width: 340px;
@@ -810,6 +829,11 @@ footer {
     min-height: 460px;
   }
 
+  .hero-image {
+    width: min(100vw, 540px);
+    transform: rotate(-6.58deg) translateY(-2%);
+  }
+
   .orbit-one {
     width: 330px;
     height: 330px;
@@ -898,6 +922,15 @@ footer {
   min-height: 520px;
   display: grid;
   place-items: center;
+}
+
+.how-image {
+  display: block;
+  width: min(100%, 460px);
+  max-height: 620px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgb(34 10 8 / 14%));
 }
 
 .how-halo {
@@ -992,6 +1025,16 @@ footer {
 
   .how-art {
     min-height: 490px;
+  }
+
+  .how-image {
+    width: min(100%, 420px);
+    max-height: 560px;
+  }
+
+  .signup-image {
+    width: min(100%, 520px);
+    max-height: 500px;
   }
 
   .benefits-heading {
